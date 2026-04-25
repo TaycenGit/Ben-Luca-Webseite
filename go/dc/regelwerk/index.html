@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Serverregeln - Offizielles Regelwerk</title>
+    <link rel="shortcut icon" href="assets/Ben-Luca Interactive Logo LIGHT MODE.png" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --text-main: #2d3748;
+            --text-sub: #64748b;
+            --text-muted: #4a5568;
+            --sphere-bg: rgba(255, 255, 255, 0.1);
+            --toc-item-bg: rgba(102, 126, 234, 0.1);
+            --toc-item-bg-hover: rgba(102, 126, 234, 0.2);
+            --rule-gradient: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            --footer-bg: rgba(0, 0, 0, 0.2);
+            --link-bg: rgba(255, 255, 255, 0.8);
+            --link-border: rgba(102, 126, 234, 0.2);
+            --link-text: #667eea;
+            --body-color: #2d3748;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-gradient: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #020617 100%);
+                --card-bg: rgba(15, 23, 42, 0.95);
+                --card-border: rgba(148, 163, 184, 0.25);
+                --text-main: #e5e7eb;
+                --text-sub: #9ca3af;
+                --text-muted: #cbd5f5;
+                --sphere-bg: rgba(15, 23, 42, 0.7);
+                --toc-item-bg: rgba(37, 99, 235, 0.15);
+                --toc-item-bg-hover: rgba(37, 99, 235, 0.3);
+                --rule-gradient: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(147, 51, 234, 0.18));
+                --footer-bg: rgba(15, 23, 42, 0.9);
+                --link-bg: rgba(15, 23, 42, 0.8);
+                --link-border: rgba(129, 140, 248, 0.5);
+                --link-text: #c4b5fd;
+                --body-color: #e5e7eb;
+            }
+        }
+
+        body.light-mode {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --text-main: #2d3748;
+            --text-sub: #64748b;
+            --text-muted: #4a5568;
+            --sphere-bg: rgba(255, 255, 255, 0.1);
+            --toc-item-bg: rgba(102, 126, 234, 0.1);
+            --toc-item-bg-hover: rgba(102, 126, 234, 0.2);
+            --rule-gradient: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            --footer-bg: rgba(0, 0, 0, 0.2);
+            --link-bg: rgba(255, 255, 255, 0.8);
+            --link-border: rgba(102, 126, 234, 0.2);
+            --link-text: #667eea;
+            --body-color: #2d3748;
+        }
+
+        body.dark-mode {
+            --bg-gradient: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #020617 100%);
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-border: rgba(148, 163, 184, 0.25);
+            --text-main: #e5e7eb;
+            --text-sub: #9ca3af;
+            --text-muted: #cbd5f5;
+            --sphere-bg: rgba(15, 23, 42, 0.7);
+            --toc-item-bg: rgba(37, 99, 235, 0.15);
+            --toc-item-bg-hover: rgba(37, 99, 235, 0.3);
+            --rule-gradient: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(147, 51, 234, 0.18));
+            --footer-bg: rgba(15, 23, 42, 0.9);
+            --link-bg: rgba(15, 23, 42, 0.8);
+            --link-border: rgba(129, 140, 248, 0.5);
+            --link-text: #c4b5fd;
+            --body-color: #e5e7eb;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            line-height: 1.7;
+            color: var(--body-color);
+        }
+
+        .bg-spheres{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;}
+        .sphere{position:absolute;border-radius:50%;background:var(--sphere-bg);backdrop-filter:blur(40px);animation:float 20s infinite linear;}
+        .sphere:nth-child(1){width:300px;height:300px;top:10%;left:10%;animation-delay:0s;}
+        .sphere:nth-child(2){width:200px;height:200px;top:60%;right:10%;animation-delay:-5s;}
+        .sphere:nth-child(3){width:150px;height:150px;bottom:20%;left:20%;animation-delay:-10s;}
+
+        @keyframes float{0%{transform:translateY(0) rotate(0);}50%{transform:translateY(-20px) rotate(180deg);}100%{transform:translateY(0) rotate(360deg);}}
+
+        .container{max-width:1000px;margin:0 auto;padding:2rem;position:relative;z-index:1;}
+
+        .header{
+            background:var(--card-bg);
+            backdrop-filter:blur(20px);
+            border-radius:32px;
+            padding:3rem;
+            text-align:center;
+            margin-bottom:3rem;
+            box-shadow:0 32px 64px rgba(0,0,0,0.15);
+            border:1px solid var(--card-border);
+            position:relative;
+        }
+
+        .theme-toggle{
+            position:absolute;top:1.5rem;right:1.5rem;
+            padding:0.4rem 0.9rem;border-radius:999px;
+            border:1px solid rgba(148,163,184,0.5);
+            background:rgba(15,23,42,0.03);
+            color:var(--text-main);
+            font-size:0.9rem;cursor:pointer;
+            display:inline-flex;align-items:center;gap:0.4rem;
+            backdrop-filter:blur(12px);
+        }
+
+        .theme-toggle span{font-size:1.1rem;}
+
+        .logo{width:100px;height:auto;margin-bottom:1.5rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.1));border-radius:30px;}
+
+        .main-title{
+            font-size:clamp(2.5rem,6vw,4rem);
+            font-weight:700;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+            margin-bottom:1rem;
+        }
+
+        .subtitle{font-size:1.3rem;color:var(--text-sub);font-weight:400;}
+
+        .toc{
+            background:var(--card-bg);
+            backdrop-filter:blur(20px);
+            border-radius:24px;
+            padding:2rem;
+            margin-bottom:3rem;
+            box-shadow:0 20px 40px rgba(0,0,0,0.1);
+            border:1px solid var(--card-border);
+        }
+
+        .toc h2{font-size:1.5rem;color:var(--text-main);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem;}
+
+        .toc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
+
+        .toc-list a{color:inherit;text-decoration:none;}
+
+        .toc-item{padding:1rem;background:var(--toc-item-bg);border-radius:16px;border-left:4px solid #667eea;transition:all 0.3s ease;}
+        .toc-item:hover{background:var(--toc-item-bg-hover);transform:translateX(8px);}
+
+        .section{
+            background:var(--card-bg);
+            backdrop-filter:blur(20px);
+            border-radius:24px;
+            padding:3rem;
+            margin-bottom:2rem;
+            box-shadow:0 20px 40px rgba(0,0,0,0.1);
+            border:1px solid var(--card-border);
+        }
+
+        .section-title{font-size:1.8rem;font-weight:600;color:var(--text-main);margin-bottom:2rem;display:flex;align-items:center;gap:1rem;}
+
+        .rule{
+            background:var(--rule-gradient);
+            border-left:5px solid #667eea;
+            padding:2rem;
+            margin-bottom:2rem;
+            border-radius:0 20px 20px 0;
+            position:relative;
+        }
+
+        .rule-code{
+            position:absolute;top:-1rem;left:2rem;
+            background:#667eea;color:#fff;
+            padding:0.5rem 1.25rem;border-radius:50px;
+            font-size:0.85rem;font-weight:600;
+            box-shadow:0 8px 16px rgba(102,126,234,0.3);
+        }
+
+        .rule-content{font-size:1.1rem;color:var(--text-muted);line-height:1.8;}
+
+        .links{margin-top:1rem;display:flex;flex-wrap:wrap;gap:1rem;}
+
+        .link{
+            background:var(--link-bg);
+            color:var(--link-text);
+            padding:0.5rem 1rem;
+            border-radius:25px;
+            text-decoration:none;
+            font-weight:500;
+            font-size:0.9rem;
+            transition:all 0.3s ease;
+            border:1px solid var(--link-border);
+        }
+
+        .link:hover{background:#667eea;color:#fff;transform:translateY(-2px);}
+
+        .footer{
+            text-align:center;
+            padding:3rem 2rem;
+            color:rgba(255,255,255,0.9);
+            background:var(--footer-bg);
+            backdrop-filter:blur(20px);
+            border-radius:24px;
+            margin-top:3rem;
+        }
+
+        @media (max-width:768px){
+            .container{padding:1rem;}
+            .header,.section{padding:2rem 1.5rem;}
+            .toc-list{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-spheres">
+        <div class="sphere"></div><div class="sphere"></div><div class="sphere"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <button class="theme-toggle" id="themeToggle" type="button">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Dark Mode</span>
+            </button>
+
+            <img src="assets/Ben-Luca Interactive Logo LIGHT MODESQUARED.png" alt="Logo" class="logo">
+            <h1 class="main-title">REGELWERK</h1>
+            <p class="subtitle">Dies ist das offizielle Regelwerk von Ben-Luca interactive x Lounge (Discord)</p>
+        </header>
+
+        <nav class="toc">
+            <h2>📋 Inhaltsverzeichnis</h2>
+            <div class="toc-list">
+                <a href="#section1" class="toc-item">1. Grundlegende Vorgaben</a>
+                <a href="#section2" class="toc-item">2. Umgangsformen &amp; Verhalten</a>
+                <a href="#section3" class="toc-item">3. Kommunikationsregeln</a>
+                <a href="#section4" class="toc-item">4. Regelanpassung</a>
+            </div>
+        </nav>
+
+        <section id="section1" class="section">
+            <h2 class="section-title">📋 1. Grundlegende Vorgaben</h2>
+            <div class="rule">
+                <div class="rule-code">§1.1 Discord ToS</div>
+                <div class="rule-content">
+                    Alle Mitglieder sind verpflichtet, die Nutzungsbedingungen und Community-Richtlinien von Discord jederzeit zu befolgen.
+                </div>
+                <div class="links">
+                    <a href="https://discord.com/terms" class="link" target="_blank">Terms of Service</a>
+                    <a href="https://discord.com/guidelines" class="link" target="_blank">Community Guidelines</a>
+                </div>
+            </div>
+            <div class="rule">
+                <div class="rule-code">§1.2 Unwissenheit</div>
+                <div class="rule-content">
+                    Unwissenheit schützt nicht vor Strafen!
+                </div>
+            </div>
+        </section>
+
+        <section id="section2" class="section">
+            <h2 class="section-title">🤝 2. Umgangsformen und Verhalten</h2>
+            <div class="rule">
+                <div class="rule-code">§2.1 Respektkultur</div>
+                <div class="rule-content">
+                    Behandle alle mit Respekt. Belästigung, Hexenjagd, Sexismus, Rassismus oder Volksverhetzung werden absolut nicht toleriert.
+                </div>
+            </div>
+            <div class="rule">
+                <div class="rule-code">§2.2 Sensible Themen</div>
+                <div class="rule-content">
+                    Sensible Themen wie (und das beschränkt sich nicht auf) Suizid, Selbstverletzung, Gewalt, Diskriminierung, Missbrauch und Politik sind hier nicht erwünscht. Bitte wende dich an entsprechende Fachstellen, Hotlines oder in unserem Support, wenn du Hilfe benötigst und unterlasse die Diskussion dieser auf Nachfrage.
+                </div>
+            </div>
+        </section>
+
+        <section id="section3" class="section">
+            <h2 class="section-title">💬 3. Kommunikations- und Inhaltsregeln</h2>
+            <div class="rule">
+                <div class="rule-code">§3.1 Werbeverbot</div>
+                <div class="rule-content">
+                    Das Versenden von Spam oder Eigenwerbung (z.B. Server-Einladungen, Anzeigen usw.) ist ohne ausdrückliche Genehmigung eines Teammitglieds untersagt. Dies umfasst auch das Versenden von Direktnachrichten zu Werbezwecken an andere Mitglieder.
+                </div>
+            </div>
+            <div class="rule">
+                <div class="rule-code">§3.2 Inhaltsgrenze</div>
+                <div class="rule-content">
+                    Keine altersbegrenzten oder obszönen Inhalte. Dazu zählen Texte, Bilder oder Links mit Nacktheit, Sex, schwerer Gewalt oder anderen grafisch verstörenden Inhalten.
+                </div>
+            </div>
+            <div class="rule">
+                <div class="rule-code">§3.3 Meldungspflicht</div>
+                <div class="rule-content">
+                    Wenn du etwas siehst, das gegen die Regeln verstößt, oder wodurch du dich nicht sicher fühlst, dann benachrichtige die Mitarbeiter oder öffne ein Ticket im Support.
+                </div>
+            </div>
+        </section>
+
+        <section id="section4" class="section">
+            <h2 class="section-title">⚙️ 4. Dynamische Regelanpassung</h2>
+            <div class="rule">
+                <div class="rule-code">§4.1 Änderungsrecht</div>
+                <div class="rule-content">
+                    Der Betreiber des Servers behält sich das Recht vor, die Serverregeln jederzeit anzupassen, zu ergänzen oder zu konkretisieren. Solche Anpassungen treten mit ihrer Bekanntgabe in Kraft und sind für alle Mitglieder verbindlich. Mitglieder werden gebeten, sich regelmäßig über Aktualisierungen der Regeln zu informieren.
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p><strong>Zuletzt aktualisiert:</strong> 07. Januar 2026 | <strong>Version:</strong> vCeres-2026.1.0</p>
+            <p>Dieses Regelwerk ist verbindlich für alle Mitglieder. Bei Fragen wende dich an das Moderatorenteam.</p>
+        </footer>
+    </div>
+
+    <script>
+        (function initTheme() {
+            const body   = document.body;
+            const btn    = document.getElementById('themeToggle');
+            const icon   = document.getElementById('themeIcon');
+            const label  = document.getElementById('themeLabel');
+            const KEY    = 'bli-theme';
+
+            function setTheme(theme) {
+                body.classList.remove('light-mode', 'dark-mode');
+                if (theme === 'dark') {
+                    body.classList.add('dark-mode');
+                    icon.textContent  = '☀️';
+                    label.textContent = 'Light Mode';
+                } else {
+                    body.classList.add('light-mode');
+                    icon.textContent  = '🌙';
+                    label.textContent = 'Dark Mode';
+                }
+            }
+
+            let stored = localStorage.getItem(KEY);
+            if (stored !== 'dark' && stored !== 'light') {
+                stored = 'light';
+            }
+            setTheme(stored);
+
+            btn.addEventListener('click', () => {
+                const newTheme = body.classList.contains('dark-mode') ? 'light' : 'dark';
+                localStorage.setItem(KEY, newTheme);
+                setTheme(newTheme);
+            });
+        })();
+    </script>
+</body>
+</html>
